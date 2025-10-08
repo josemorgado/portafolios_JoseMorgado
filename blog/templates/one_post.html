@@ -1,0 +1,13 @@
+{% extends 'layaout.html' %}
+
+{% block content %}
+
+<h1>RENDER</h1>
+
+<h2>{{ post.titulo }}</h2>
+<h4>{{ post.fecha }}</h4>
+<p>{{ post.descripcion|safe }}</p>
+<!-- La funcion safe hace que el html pueda renderizar texto como si fuera html -->
+<img src="{{post.image.url}}" alt="post.titulo">
+
+{% endblock %}

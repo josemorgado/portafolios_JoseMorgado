@@ -1,0 +1,108 @@
+{% extends 'layaout.html' %}
+
+{% block content %}
+{% load static %}
+
+<header class="row bg-black mt-4">
+
+    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+    <div class="col-md-2">
+        <img class="img-fluid" src="{% static 'portafolio/profile.jpg' %}" alt="" />
+    </div>
+
+    <div class="col-md-8 my-auto">
+        <h1>Jose Morgado</h1>
+        <h3>Ingeniero de Software</h3>
+        <p>Bienvenido a mi portafolio personal. Soy un desarrollador web y programador con experiencia en la creación de aplicaciones web y soluciones tecnológicas. Me apasiona la tecnología y siempre estoy buscando aprender nuevas habilidades y mejorar mis conocimientos. Te invito a conocer mi trayectoria.</p>
+    </div>
+
+</header>
+
+<section class="Proyectos">
+<div class="row my-4 text-center">
+    <h2>Mis Proyectos ({{ projects | length }})</h2>
+    <p style="margin-bottom: 30px;">Aqui muestro mis ultimos proyectos</p>
+    {% for project in projects %}
+    <div class="col-md-4">
+        <div class="card bg-black card-project text-light">
+            <img class="card-img-top" src="{{project.imagen.url}}" alt="{{project.titulo}}" />
+
+            <div class="card-body">
+
+                <h2>{{project.titulo}}</h2>
+                <p>{{project.descripcion}}</p>
+                {% if project.url %}
+                <a class="btn btn-light btn-sm rounded-0" href="{{project.url}}" target="_blank">View Project</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endfor %}
+
+</div>
+</section>
+
+
+<section class="Habilidades">
+    <h2 style="text-align: center; cursor: pointer; margin-top: 80px;" onclick="toggleSkills()">
+        Mis Habilidades <span id="arrow">▲</span>
+    </h2>
+    <p style="text-align: center;">Aquí están algunas de mis habilidades</p>
+
+    <div id="skills-content" class="icon-container text-center">
+
+    <div class="icon-container text-center">
+        <!-- Lenguajes -->
+        <div class="icons">
+            <div><i class="devicon-javascript-plain" style="font-size: 64px;"></i><br><span>JavaScript</span></div>
+            <div><i class="devicon-html5-plain" style="font-size: 64px;"></i><br><span>HTML5</span></div>
+            <div><i class="devicon-css3-plain" style="font-size: 64px;"></i><br><span>CSS3</span></div>
+            <div><i class="devicon-java-plain" style="font-size: 64px;"></i><br><span>Java</span></div>
+            <div><i class="devicon-python-plain" style="font-size: 64px;"></i><br><span>Python</span></div>
+            <div><i class="devicon-postgresql-plain" style="font-size: 64px;"></i><br><span>PostgreSQL</span></div>
+            <div><i class="devicon-mysql-plain" style="font-size: 64px;"></i><br><span>MySQL</span></div>
+
+        </div>
+        <!-- Frameworks y Librerías -->
+        <div class="icons">
+            <div><i class="devicon-django-plain" style="font-size: 64px;"></i><br><span>Django</span></div>
+            <div><i class="devicon-flask-original" style="font-size: 64px;"></i><br><span>Flask</span></div>
+            <div><i class="devicon-selenium-plain" style="font-size: 64px;"></i><br><span>Selenium</span></div>
+        </div>
+        <!-- Entornos y Herramientas -->
+        <div class="icons">
+            <div><i class="devicon-vscode-plain" style="font-size: 64px;"></i><br><span>VS Code</span></div>
+            <div><i class="devicon-jupyter-plain" style="font-size: 64px;"></i><br><span>Jupyter</span></div>
+            <div><i class="devicon-rstudio-plain" style="font-size: 64px;"></i><br><span>RStudio</span></div>
+            <div><i class="devicon-github-plain" style="font-size: 64px;"></i><br><span>GitHub</span></div>
+            <div><i class="devicon-gitlab-plain" style="font-size: 64px;"></i><br><span>GitLab</span></div>
+            <div><i class="devicon-docker-plain" style="font-size: 64px;"></i><br><span>Docker</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="Contacto">
+    <h2 style="text-align: center; margin-top: 80px;" >Contacto</span>
+    
+</section>
+
+<script>
+    function toggleSkills() {
+        const content = document.getElementById("skills-content");
+        const arrow = document.getElementById("arrow");
+        if (content.style.display === "none") {
+            content.style.display = "block";
+            arrow.textContent = "▼";
+        } else {
+            content.style.display = "none";
+            arrow.textContent = "▲";
+        }
+    }
+</script>
+
+
+{% endblock %}
+
+
+
