@@ -2,27 +2,35 @@
 
 {% block content %}
 {% load static %}
-
+{% load i18n %}
+<head>
+    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <link rel="stylesheet" href="{% static 'main.css' %}">        
+</head>
 <header class="row bg-black mt-4">
 
-    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    <link rel="stylesheet" href="{% static 'main.css' %}">
-    <div class="col-md-2">
+    <div class="col-md-3">
         <img class="img-fluid" src="{% static 'portafolio/profile.jpg' %}" alt="" />
     </div>
 
     <div class="col-md-8 my-auto">
-        <h1>Jose Morgado</h1>
-        <h3>Ingeniero de Software</h3>
-        <p>Bienvenido a mi portafolio personal. Soy un desarrollador web y programador con experiencia en la creación de aplicaciones web y soluciones tecnológicas. Me apasiona la tecnología y siempre estoy buscando aprender nuevas habilidades y mejorar mis conocimientos. Te invito a conocer mi trayectoria.</p>
+        <h1>{% trans "Pagina de Inicio" %}</h1>
+        <h3>Jose Morgado</h3>
+        <h4>{% trans "Ingeniero de Software" %}</h4>
+        <p>
+            {% blocktrans with name="Mi descripcion" %}
+            Bienvenido a mi portafolio personal. Soy un desarrollador web y programador con experiencia en la creación de aplicaciones web y soluciones tecnológicas. Me apasiona la tecnología y siempre estoy buscando aprender nuevas habilidades y mejorar mis conocimientos. Te invito a conocer mi trayectoria.
+            {% endblocktrans %}
+        </p>
     </div>
 
 </header>
 
 <section class="Proyectos">
 <div class="row my-4 text-center">
-    <h2>Mis Proyectos ({{ projects | length }})</h2>
-    <p style="margin-bottom: 30px;">Aqui muestro mis ultimos proyectos</p>
+    <h2>{% trans "Mis Proyectos" %} ({{ projects | length }})</h2>
+
+    <p style="margin-bottom: 30px;">{%trans "Aqui muestro mis ultimos proyectos" %}</p>
     {% for project in projects %}
     <div class="col-md-4">
         <div class="card bg-black card-project text-light">
@@ -46,9 +54,9 @@
 
 <section class="Habilidades">
     <h2 style="text-align: center; cursor: pointer; margin-top: 80px;" onclick="toggleSkills()">
-        Mis Habilidades <span id="arrow">▲</span>
+        {% trans "Mis Habilidades" %}<span id="arrow">   ▲</span>
     </h2>
-    <p style="text-align: center;">Aquí están algunas de mis habilidades</p>
+    <p style="text-align: center;">{% trans "Aquí están algunas de mis habilidades" %}</p>
 
     <div id="skills-content" class="icon-container text-center">
 
@@ -83,7 +91,7 @@
 </section>
 
 <section class="Contacto">
-    <h2 style="text-align: center; margin-top: 80px;" >Contacto</span>
+    <h2 style="text-align: center; margin-top: 80px;" >{% trans "Contacto" %}</span>
     
 </section>
 
