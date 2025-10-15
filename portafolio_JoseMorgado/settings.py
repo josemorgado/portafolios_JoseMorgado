@@ -136,3 +136,7 @@ LANGUAGES = [
     ('es', 'Spanish'),
     ('en', 'English'),
 ]
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+    "/var/www/static/",
+]

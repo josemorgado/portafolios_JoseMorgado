@@ -1,0 +1,131 @@
+body {
+    background-color: #363636;
+}
+
+#SobreMi {
+    background-color: #212121;
+    border-radius: 20px;
+    padding: 0;
+}
+
+.imgInicio {
+    padding:0;
+    border-radius: 20px 0px 0px 20px;
+}
+
+.divInicio {
+    padding: 0;
+    margin: 0;
+}
+
+.divTextoInicio {
+    color: white;
+    margin:auto;
+}
+
+.Proyectos {
+    text-align: center;
+}
+.card-project {
+    border:none;
+    color: white;
+    background-color: #363636;
+}
+.card-body {
+    background-color: #212121;
+    padding: 0;
+    border-radius: 0px 0px 20px 20px;
+
+}
+.card-img-top {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px 20px 0px 0px;
+}
+.icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px; /* Espacio entre íconos */
+    margin: 20px 0;
+}
+
+.icons div {
+    text-align: center;
+}
+.btn-project {
+    background-color: #fff;
+    color: black;
+    border-radius: 20px;
+    padding: 10px 20px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+    margin:10px;
+}
+.Habilidades {
+    margin-top: 80px;
+    text-align: center;
+    color: white;
+    align-items: center;
+}
+
+.icon-container {
+    margin: 20px;
+    background-color: #212121;
+    padding: 10px;
+    border-radius: 20px;
+}
+
+.Contacto {
+    margin-top: 80px;
+    text-align: center;
+    align-items: center;
+    color: white;
+}
+
+.hablemos-container {
+    width: 45%;
+    float: left;
+    background-color: #212121;
+    margin: 20px;
+    border-radius: 20px;
+    padding: 40px;
+
+}
+
+.contact-container {
+    width: 45%;
+    float: right;
+    background-color: #212121;
+    margin: 20px;
+    border-radius: 20px;
+    padding: 20px;
+
+}
+
+.contact-methods {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px; /* Espacio entre íconos */
+    margin: 30px;
+    color: white;
+}
+
+.logo-contact a {
+  color: white;              /* Color blanco para el icono o texto */
+  text-decoration: none;     /* Quita el subrayado */
+  font-size: 64px;           /* Tamaño del icono */
+  transition: color 0.3s;    /* Suaviza el cambio de color al pasar el ratón */
+}
+
+.logo-contact a:hover {
+  color: #ccc;               /* Color al pasar el ratón (puedes cambiarlo) */
+}
+.Habilidades {
+    margin-top: 80px;
+    text-align: center;
+    color: white;
+    align-items: center;
+}

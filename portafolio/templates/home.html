@@ -5,18 +5,19 @@
 {% load i18n %}
 <head>
     <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    <link rel="stylesheet" href="{% static 'main.css' %}">        
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">        
 </head>
-<header class="row bg-black mt-4">
+<header>
 
-    <div class="col-md-3">
-        <img class="img-fluid" src="{% static 'portafolio/profile.jpg' %}" alt="" />
+</header>
+<section id="SobreMi" class="row mt-4">
+    <div class="col-md-3 divInicio">
+        <img class="img-fluid imgInicio" src="{% static 'portafolio/profile.jpg' %}" alt="" />
     </div>
 
-    <div class="col-md-8 my-auto">
-        <h1>{% trans "Pagina de Inicio" %}</h1>
-        <h3>Jose Morgado</h3>
-        <h4>{% trans "Ingeniero de Software" %}</h4>
+    <div class="col-md-8 my-auto divTextoInicio">
+        <h1>Jose Morgado</h1>
+        <h3>{% trans "Ingeniero de Software" %}</h3>
         <p>
             {% blocktrans with name="Mi descripcion" %}
             Bienvenido a mi portafolio personal. Soy un desarrollador web y programador con experiencia en la creación de aplicaciones web y soluciones tecnológicas. Me apasiona la tecnología y siempre estoy buscando aprender nuevas habilidades y mejorar mis conocimientos. Te invito a conocer mi trayectoria.
@@ -24,41 +25,34 @@
         </p>
     </div>
 
-</header>
-
-<section class="Proyectos">
-<div class="row my-4 text-center">
-    <h2>{% trans "Mis Proyectos" %} ({{ projects | length }})</h2>
-
-    <p style="margin-bottom: 30px;">{%trans "Aqui muestro mis ultimos proyectos" %}</p>
-    {% for project in projects %}
-    <div class="col-md-4">
-        <div class="card bg-black card-project text-light">
-            <img class="card-img-top" src="{{project.imagen.url}}" alt="{{project.titulo}}" />
-
-            <div class="card-body">
-
-                <h2>{{project.titulo}}</h2>
-                <p>{{project.descripcion}}</p>
-                {% if project.url %}
-                <a class="btn btn-light btn-sm rounded-0" href="{{project.url}}" target="_blank">View Project</a>
-                {% endif %}
-            </div>
-        </div>
-    </div>
-{% endfor %}
-
-</div>
 </section>
 
+<section class="Contacto">
+    <h2>{% trans "Contacto" %}</h2>
+    <p>{% trans "Si deseas ponerte en contacto conmigo, no dudes en hacerlo" %}</p>
+    <div class="hablemos-container">
+        <h2>{% trans "Hablemos"%}</h2>
+        <p>{% blocktrans with name="Hablemos" %}
+        Estoy abierto a nuevas oportunidades y colaboraciones. Si tienes alguna pregunta o simplemente quieres saludar, no dudes en enviarme un mensaje. ¡Estoy ansioso por conectarme contigo!
+        {% endblocktrans %}
+        </p>
+    </div>
+    <div class="contact-container">
 
-<section class="Habilidades">
-    <h2 style="text-align: center; cursor: pointer; margin-top: 80px;" onclick="toggleSkills()">
-        {% trans "Mis Habilidades" %}<span id="arrow">   ▲</span>
-    </h2>
-    <p style="text-align: center;">{% trans "Aquí están algunas de mis habilidades" %}</p>
+        <div class="contact-methods">
+            <div class="logo-contact"><a href="https://github.com/josemorgado" target="_blank"><i class="devicon-github-plain"></i></a></div>
+            <div class="logo-contact"><a href="https://www.linkedin.com/in/jose-morgado-prudencio-79b539257/" target="_blank"><i class="devicon-linkedin-plain"></i></a></div>
+            <div class="logo-contact"><a href="mailto:josemaria1.jmmp@gmail.com" >@</a></div>
+        </div>
 
-    <div id="skills-content" class="icon-container text-center">
+    </div>
+
+    
+</section>
+<div style="clear: both;"></div>
+<section class="Habilidades text-center my-4">
+    <h1>{% trans "Mis Habilidades" %}</h1>
+    <p>{% trans "Aquí están algunas de mis habilidades" %}</p>
 
     <div class="icon-container text-center">
         <!-- Lenguajes -->
@@ -70,7 +64,6 @@
             <div><i class="devicon-python-plain" style="font-size: 64px;"></i><br><span>Python</span></div>
             <div><i class="devicon-postgresql-plain" style="font-size: 64px;"></i><br><span>PostgreSQL</span></div>
             <div><i class="devicon-mysql-plain" style="font-size: 64px;"></i><br><span>MySQL</span></div>
-
         </div>
         <!-- Frameworks y Librerías -->
         <div class="icons">
@@ -90,24 +83,28 @@
     </div>
 </section>
 
-<section class="Contacto">
-    <h2 style="text-align: center; margin-top: 80px;" >{% trans "Contacto" %}</span>
-    
+<section class="row my-4 Proyectos">
+    <h1>{% trans "Mis Proyectos" %} ({{ projects | length }})</h1>
+
+    <p>{%trans "Aqui muestro mis ultimos proyectos" %}</p>
+    {% for project in projects %}
+    <div class="col-md-4">
+        <div class="card card-project">
+            <img class="card-img-top" src="{{project.imagen.url}}" alt="{{project.titulo}}" />
+
+            <div class="card-body">
+
+                <h2>{{project.titulo}}</h2>
+                <p>{{project.descripcion}}</p>
+                {% if project.url %}
+                <a class="btn btn-project" href="{{project.url}}" target="_blank">View Project</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endfor %}
 </section>
 
-<script>
-    function toggleSkills() {
-        const content = document.getElementById("skills-content");
-        const arrow = document.getElementById("arrow");
-        if (content.style.display === "none") {
-            content.style.display = "block";
-            arrow.textContent = "▼";
-        } else {
-            content.style.display = "none";
-            arrow.textContent = "▲";
-        }
-    }
-</script>
 
 
 {% endblock %}
