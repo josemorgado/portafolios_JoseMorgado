@@ -1,5 +1,6 @@
 body {
     background-color: #363636;
+    color: white;
 }
 
 #SobreMi {
@@ -56,7 +57,7 @@ body {
 }
 .btn-project {
     background-color: #fff;
-    color: black;
+    color: #212121;
     border-radius: 20px;
     padding: 10px 20px;
     text-decoration: none;
@@ -66,7 +67,7 @@ body {
 .Habilidades {
     margin-top: 80px;
     text-align: center;
-    color: white;
+    color:black;
     align-items: center;
 }
 
@@ -100,7 +101,7 @@ body {
     background-color: #212121;
     margin: 20px;
     border-radius: 20px;
-    padding: 20px;
+    padding: 10px;
 
 }
 
@@ -109,14 +110,14 @@ body {
     flex-wrap: wrap;
     justify-content: center;
     gap: 50px; /* Espacio entre íconos */
-    margin: 30px;
+    margin: 10px;
     color: white;
 }
 
-.logo-contact a {
+.logo-contact a{
   color: white;              /* Color blanco para el icono o texto */
   text-decoration: none;     /* Quita el subrayado */
-  font-size: 64px;           /* Tamaño del icono */
+  font-size: 50px;           /* Tamaño del icono */
   transition: color 0.3s;    /* Suaviza el cambio de color al pasar el ratón */
 }
 

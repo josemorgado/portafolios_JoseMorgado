@@ -20,18 +20,22 @@
         <h3>{% trans "Ingeniero de Software" %}</h3>
         <p>
             {% blocktrans with name="Mi descripcion" %}
-            Bienvenido a mi portafolio personal. Soy un desarrollador web y programador con experiencia en la creación de aplicaciones web y soluciones tecnológicas. Me apasiona la tecnología y siempre estoy buscando aprender nuevas habilidades y mejorar mis conocimientos. Te invito a conocer mi trayectoria.
+            Bienvenido a mi portafolio personal. Soy un desarrollador web y programador con ilusion porw la creación de aplicaciones web y soluciones tecnológicas. Me apasiona la tecnología y siempre estoy buscando aprender nuevas habilidades y mejorar mis conocimientos.
             {% endblocktrans %}
         </p>
+        <p>
+            {% blocktrans with name="Mi descripcion2" %}
+            En este portafolio, encontrarás una selección de mis proyectos más recientes, así como información sobre mis habilidades y experiencia. Me encuentro en busqueda de una oportunidad para demostrar mis habilidades.
+            {% endblocktrans %}
     </div>
 
 </section>
 
-<section class="Contacto">
+<section id ="Contacto" class="Contacto">
     <h2>{% trans "Contacto" %}</h2>
     <p>{% trans "Si deseas ponerte en contacto conmigo, no dudes en hacerlo" %}</p>
     <div class="hablemos-container">
-        <h2>{% trans "Hablemos"%}</h2>
+        <h2>{% trans "Hablemos!"%}</h2>
         <p>{% blocktrans with name="Hablemos" %}
         Estoy abierto a nuevas oportunidades y colaboraciones. Si tienes alguna pregunta o simplemente quieres saludar, no dudes en enviarme un mensaje. ¡Estoy ansioso por conectarme contigo!
         {% endblocktrans %}
@@ -50,8 +54,8 @@
     
 </section>
 <div style="clear: both;"></div>
-<section class="Habilidades text-center my-4">
-    <h1>{% trans "Mis Habilidades" %}</h1>
+<section id="Habilidades" class="Habilidades text-center my-4">
+    <h1>{% trans "Mis habilidades" %}</h1>
     <p>{% trans "Aquí están algunas de mis habilidades" %}</p>
 
     <div class="icon-container text-center">
@@ -83,7 +87,7 @@
     </div>
 </section>
 
-<section class="row my-4 Proyectos">
+<section id="Proyectos" class="row my-4 Proyectos">
     <h1>{% trans "Mis Proyectos" %} ({{ projects | length }})</h1>
 
     <p>{%trans "Aqui muestro mis ultimos proyectos" %}</p>

@@ -6,13 +6,18 @@
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+    <div class="Navegacion-nav">
+      <div><a class="nav-nav" href="#SobreMi" >Sobre Mi</a></div>
+      <div><a class="nav-nav" href="#Contacto" >Contacto</a></div>
+      <div><a class="nav-nav" href="#Habilidades" >Mis Habilidades</a></div>
+      <div><a class="nav-nav" href="#Proyectos" >Mis proyectos</a></div>
+    </div>
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item d-flex align-items-center">
-          <a class="btn btn-primary btn-sm" href="{% static 'portafolio/cv.pdf' %}" target= _blank  style="background-color:#fff; color:black; border-color:#fff;">{% trans "Descargar CV" %}</a>
+  
+          <a class="btn btn-sm btn-nav" href="{% static 'portafolio/cv.pdf' %}" target= _blank>{% trans "Descargar CV" %}</a>
         </li>
-        
-        
             {% get_current_language as LANGUAGE_CODE %}
             {% get_available_languages as LANGUAGES %}
             {% get_language_info_list for LANGUAGES as languages %}
@@ -21,14 +26,10 @@
         <form action="{% url 'set_language' %}" method="POST" type="hidden" name="next" value="{{ redirect_to }}">
             {% csrf_token %}
             <input type="hidden" name="language" value="{{ language.code }}">
-            <button type="submit" class="btn btn-primary btn-sm" style="margin-left: 10px; background-color:#fff; color:black; border-color:#fff;">
-                {{ language.name_local }}
-            </button>
+            <button type="submit" class="btn btn-sm btn-nav">{{ language.name_local }}</button>
         </form>
             {% endif %}
             {% endfor %}
-
-
       </ul>
     </div>
   </div>

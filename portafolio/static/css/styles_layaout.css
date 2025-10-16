@@ -1,0 +1,83 @@
+/* ESTILOS DEL FOOTER */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  background-color: #212121;
+  padding: 10px;
+  height: 60px;
+}
+
+.contact-methods-2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center; /* ← centra verticalmente los íconos */
+  gap: 10px;
+  color: black;
+  height: 100%;
+}
+
+
+.logo-contact-2 {
+  padding:10px;
+  color: #ababab;
+  text-decoration: none;
+  font-size: 30px;
+  transition: color 0.3s;
+}
+
+.logo-contact-2:hover {
+  color: #ccc;
+}
+
+.Navegacion-footer {
+  display: flex;
+  justify-content: left;
+  gap: 10px;
+  width: 70%;
+  align-items: center; 
+  
+}
+
+.nav-foot-1,
+.nav-foot-2 {
+  margin: 0;
+  padding: 10px;
+  color: #ababab;
+  text-decoration: none;
+}
+
+.nav-foot-2 {
+  border-left: 1px solid #ababab;
+}
+
+
+/* ESTILOS DEL NAVBAR */
+
+.btn-nav {
+    background-color: #aeaeae;
+    color: #212121;
+    border-radius: 20px;
+    padding: 7.5px 10px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+    margin:10px;
+    text-transform: capitalize;
+}
+
+.Navegacion-nav {
+  display: flex;
+  justify-content: left;
+  gap: 10px;
+  width: 70%;
+  align-items: center; 
+  
+}
+.nav-nav{
+  margin: 0;
+  padding: 10px;
+  color: #ababab;
+  text-decoration: none;
+  border-left: 1px solid #ababab;
+}
