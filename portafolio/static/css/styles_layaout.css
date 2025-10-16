@@ -25,6 +25,7 @@
   text-decoration: none;
   font-size: 30px;
   transition: color 0.3s;
+  font-family: sans-serif;
 }
 
 .logo-contact-2:hover {
@@ -46,10 +47,14 @@
   padding: 10px;
   color: #ababab;
   text-decoration: none;
+  font-family: 'Roboto Condensed', sans-serif;
 }
 
 .nav-foot-2 {
   border-left: 1px solid #ababab;
+}
+* {
+  font-family: 'Roboto Condensed', sans-serif;
 }
 
 
@@ -64,6 +69,8 @@
     transition: background-color 0.3s ease;
     margin:10px;
     text-transform: capitalize;
+    font-family: 'Roboto Condensed', sans-serif;
+
 }
 
 .Navegacion-nav {
@@ -72,7 +79,7 @@
   gap: 10px;
   width: 70%;
   align-items: center; 
-  
+
 }
 .nav-nav{
   margin: 0;
@@ -80,4 +87,5 @@
   color: #ababab;
   text-decoration: none;
   border-left: 1px solid #ababab;
+  font-family: 'Roboto Condensed', sans-serif;
 }

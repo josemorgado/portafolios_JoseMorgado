@@ -4,112 +4,121 @@
 {% load static %}
 {% load i18n %}
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <link rel="stylesheet" href="{% static 'css/main.css' %}">        
 </head>
 <header>
-
+    <div id="Header">
+        <h1 style="font-size: 100px; color: #aeaeae;">Jose Morgado Prudencio</h1>
+        <h3 style="font-size: 75px; color: #aeaeae;">{% trans "Ingeniero del Software" %}</h3>
+    </div>
 </header>
-<section id="SobreMi" class="row mt-4">
-    <div class="col-md-3 divInicio">
-        <img class="img-fluid imgInicio" src="{% static 'portafolio/profile.jpg' %}" alt="" />
-    </div>
+<body>
+        <h2 id="SobreMi" class="label">{% trans "Sobre Mi" %}</h2>
 
-    <div class="col-md-8 my-auto divTextoInicio">
-        <h1>Jose Morgado</h1>
-        <h3>{% trans "Ingeniero de Software" %}</h3>
-        <p>
-            {% blocktrans with name="Mi descripcion" %}
-            Bienvenido a mi portafolio personal. Soy un desarrollador web y programador con ilusion porw la creación de aplicaciones web y soluciones tecnológicas. Me apasiona la tecnología y siempre estoy buscando aprender nuevas habilidades y mejorar mis conocimientos.
-            {% endblocktrans %}
-        </p>
-        <p>
-            {% blocktrans with name="Mi descripcion2" %}
-            En este portafolio, encontrarás una selección de mis proyectos más recientes, así como información sobre mis habilidades y experiencia. Me encuentro en busqueda de una oportunidad para demostrar mis habilidades.
-            {% endblocktrans %}
-    </div>
-
-</section>
-
-<section id ="Contacto" class="Contacto">
-    <h2>{% trans "Contacto" %}</h2>
-    <p>{% trans "Si deseas ponerte en contacto conmigo, no dudes en hacerlo" %}</p>
-    <div class="hablemos-container">
-        <h2>{% trans "Hablemos!"%}</h2>
-        <p>{% blocktrans with name="Hablemos" %}
-        Estoy abierto a nuevas oportunidades y colaboraciones. Si tienes alguna pregunta o simplemente quieres saludar, no dudes en enviarme un mensaje. ¡Estoy ansioso por conectarme contigo!
-        {% endblocktrans %}
-        </p>
-    </div>
-    <div class="contact-container">
-
-        <div class="contact-methods">
-            <div class="logo-contact"><a href="https://github.com/josemorgado" target="_blank"><i class="devicon-github-plain"></i></a></div>
-            <div class="logo-contact"><a href="https://www.linkedin.com/in/jose-morgado-prudencio-79b539257/" target="_blank"><i class="devicon-linkedin-plain"></i></a></div>
-            <div class="logo-contact"><a href="mailto:josemaria1.jmmp@gmail.com" >@</a></div>
-        </div>
-
-    </div>
-
-    
-</section>
-<div style="clear: both;"></div>
-<section id="Habilidades" class="Habilidades text-center my-4">
-    <h1>{% trans "Mis habilidades" %}</h1>
-    <p>{% trans "Aquí están algunas de mis habilidades" %}</p>
-
-    <div class="icon-container text-center">
-        <!-- Lenguajes -->
-        <div class="icons">
-            <div><i class="devicon-javascript-plain" style="font-size: 64px;"></i><br><span>JavaScript</span></div>
-            <div><i class="devicon-html5-plain" style="font-size: 64px;"></i><br><span>HTML5</span></div>
-            <div><i class="devicon-css3-plain" style="font-size: 64px;"></i><br><span>CSS3</span></div>
-            <div><i class="devicon-java-plain" style="font-size: 64px;"></i><br><span>Java</span></div>
-            <div><i class="devicon-python-plain" style="font-size: 64px;"></i><br><span>Python</span></div>
-            <div><i class="devicon-postgresql-plain" style="font-size: 64px;"></i><br><span>PostgreSQL</span></div>
-            <div><i class="devicon-mysql-plain" style="font-size: 64px;"></i><br><span>MySQL</span></div>
-        </div>
-        <!-- Frameworks y Librerías -->
-        <div class="icons">
-            <div><i class="devicon-django-plain" style="font-size: 64px;"></i><br><span>Django</span></div>
-            <div><i class="devicon-flask-original" style="font-size: 64px;"></i><br><span>Flask</span></div>
-            <div><i class="devicon-selenium-plain" style="font-size: 64px;"></i><br><span>Selenium</span></div>
-        </div>
-        <!-- Entornos y Herramientas -->
-        <div class="icons">
-            <div><i class="devicon-vscode-plain" style="font-size: 64px;"></i><br><span>VS Code</span></div>
-            <div><i class="devicon-jupyter-plain" style="font-size: 64px;"></i><br><span>Jupyter</span></div>
-            <div><i class="devicon-rstudio-plain" style="font-size: 64px;"></i><br><span>RStudio</span></div>
-            <div><i class="devicon-github-plain" style="font-size: 64px;"></i><br><span>GitHub</span></div>
-            <div><i class="devicon-gitlab-plain" style="font-size: 64px;"></i><br><span>GitLab</span></div>
-            <div><i class="devicon-docker-plain" style="font-size: 64px;"></i><br><span>Docker</span></div>
-        </div>
-    </div>
-</section>
-
-<section id="Proyectos" class="row my-4 Proyectos">
-    <h1>{% trans "Mis Proyectos" %} ({{ projects | length }})</h1>
-
-    <p>{%trans "Aqui muestro mis ultimos proyectos" %}</p>
-    {% for project in projects %}
-    <div class="col-md-4">
-        <div class="card card-project">
-            <img class="card-img-top" src="{{project.imagen.url}}" alt="{{project.titulo}}" />
-
-            <div class="card-body">
-
-                <h2>{{project.titulo}}</h2>
-                <p>{{project.descripcion}}</p>
-                {% if project.url %}
-                <a class="btn btn-project" href="{{project.url}}" target="_blank">View Project</a>
-                {% endif %}
+        <section id="SobreMi-2" class="row mt-4">
+            <div class="col-md-3 divInicio">
+                <img class="img-fluid imgInicio" src="{% static 'portafolio/profile.jpg' %}" alt="" />
             </div>
-        </div>
-    </div>
-{% endfor %}
-</section>
 
+            <div class="col-md-8 my-auto divTextoInicio">
+                <h1>Jose Morgado</h1>
+                <h3>{% trans "Ingeniero de Software" %}</h3>
+                <p>
+                    {% blocktrans with name="Mi descripcion" %}
+                    Bienvenido a mi portafolio personal. Soy un desarrollador web y programador con ilusion porw la creación de aplicaciones web y soluciones tecnológicas. Me apasiona la tecnología y siempre estoy buscando aprender nuevas habilidades y mejorar mis conocimientos.
+                    {% endblocktrans %}
+                </p>
+                <p>
+                    {% blocktrans with name="Mi descripcion2" %}
+                    En este portafolio, encontrarás una selección de mis proyectos más recientes, así como información sobre mis habilidades y experiencia. Me encuentro en busqueda de una oportunidad para demostrar mis habilidades.
+                    {% endblocktrans %}
+            </div>
 
+        </section>
+
+        <section id="Contacto" class ="Contacto-1">
+            <h2 class="label">{% trans "Contacto" %}</h2>
+            <div class="Contacto">
+                <div class="hablemos-container">
+                    <h2>{% trans "Hablemos!"%}</h2>
+                    <p>{% blocktrans with name="Hablemos" %}
+                    Estoy abierto a nuevas oportunidades y colaboraciones. Si tienes alguna pregunta o simplemente quieres saludar, no dudes en enviarme un mensaje. ¡Estoy ansioso por conectarme contigo!
+                    {% endblocktrans %}
+                    </p>
+                </div>
+                <div class="contact-container">
+                        <p>{% trans "Si deseas ponerte en contacto conmigo, <br>¡no dudes en hacerlo!" %}</p>
+
+                    <div class="contact-methods">
+                        <div class="logo-contact"><a href="https://github.com/josemorgado" target="_blank"><i class="devicon-github-plain"></i></a></div>
+                        <div class="logo-contact"><a href="https://www.linkedin.com/in/jose-morgado-prudencio-79b539257/" target="_blank"><i class="devicon-linkedin-plain"></i></a></div>
+                        <div class="logo-contact"><a href="mailto:josemaria1.jmmp@gmail.com" >@</a></div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+        <div style="clear: both;"></div>
+        <section id="Habilidades" class="Habilidades text-center my-4">
+            <h2 class="label">{% trans "Mis habilidades" %}</h1>
+            <p>{% trans "Aquí están algunas de mis habilidades" %}</p>
+
+            <div class="icon-container text-center">
+                <!-- Lenguajes -->
+                <div class="icons">
+                    <div><i class="devicon-javascript-plain" style="font-size: 64px;"></i><br><span>JavaScript</span></div>
+                    <div><i class="devicon-html5-plain" style="font-size: 64px;"></i><br><span>HTML5</span></div>
+                    <div><i class="devicon-css3-plain" style="font-size: 64px;"></i><br><span>CSS3</span></div>
+                    <div><i class="devicon-java-plain" style="font-size: 64px;"></i><br><span>Java</span></div>
+                    <div><i class="devicon-python-plain" style="font-size: 64px;"></i><br><span>Python</span></div>
+                    <div><i class="devicon-postgresql-plain" style="font-size: 64px;"></i><br><span>PostgreSQL</span></div>
+                    <div><i class="devicon-mysql-plain" style="font-size: 64px;"></i><br><span>MySQL</span></div>
+                </div>
+                <!-- Frameworks y Librerías -->
+                <div class="icons">
+                    <div><i class="devicon-django-plain" style="font-size: 64px;"></i><br><span>Django</span></div>
+                    <div><i class="devicon-flask-original" style="font-size: 64px;"></i><br><span>Flask</span></div>
+                    <div><i class="devicon-selenium-plain" style="font-size: 64px;"></i><br><span>Selenium</span></div>
+                </div>
+                <!-- Entornos y Herramientas -->
+                <div class="icons">
+                    <div><i class="devicon-vscode-plain" style="font-size: 64px;"></i><br><span>VS Code</span></div>
+                    <div><i class="devicon-jupyter-plain" style="font-size: 64px;"></i><br><span>Jupyter</span></div>
+                    <div><i class="devicon-rstudio-plain" style="font-size: 64px;"></i><br><span>RStudio</span></div>
+                    <div><i class="devicon-github-plain" style="font-size: 64px;"></i><br><span>GitHub</span></div>
+                    <div><i class="devicon-gitlab-plain" style="font-size: 64px;"></i><br><span>GitLab</span></div>
+                    <div><i class="devicon-docker-plain" style="font-size: 64px;"></i><br><span>Docker</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="Proyectos" class="row my-4 Proyectos">
+            <h2 class="label">{% trans "Mis Proyectos" %} ({{ projects | length }})</h1>
+
+            <p>{%trans "Aqui muestro mis ultimos proyectos" %}</p>
+            {% for project in projects %}
+            <div class="col-md-4">
+                <div class="card card-project">
+                    <img class="card-img-top" src="{{project.imagen.url}}" alt="{{project.titulo}}" />
+
+                    <div class="card-body">
+
+                        <h2>{{project.titulo}}</h2>
+                        <p>{{project.descripcion}}</p>
+                        {% if project.url %}
+                        <a class="btn btn-project" href="{{project.url}}" target="_blank">View Project</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        </section>
+</body>
 
 {% endblock %}
 
